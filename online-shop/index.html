@@ -13,12 +13,12 @@
 
 <div class="fixed-header">
     <div class="banner">
-        <img id="banner" src="Images/title.png" height="100px" width="100px"></img>
+        <img id="banner" src="Images/Screenshot 2026-12-11 at 11.21.47 PM.png" height="10px" </img>
     </div>
 
     <div class="fixed-header2">
         <div class="banner2">
-            <img id="banner2" src="onlineshop.png" height="100px" width="600px"></img>
+            <img id="banner2" src="onlineshop2.png" height="100px" width="600px"></img>
         </div>
 
 
@@ -153,6 +153,88 @@
                                             
       </main>
 </div>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Blog</p> <hr class="solid">
+<div class="x1">
+    <h2>&nbsp;&nbsp;New Movie For Sale</h2>
+    <br>
+    <br>
+    
+<div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
 
+    <button onclick="changePhoto(-1)" style="font-size: 24px; cursor: pointer; background: none; border: none;">
+        &#10094;
+    </button>
+
+    <img id="slideshow"
+         src="images/Video CALL.png"
+         style="width: 400px; object-fit: contain;">
+
+    <button onclick="changePhoto(1)" style="font-size: 24px; cursor: pointer; background: none; border: none;">
+        &#10095;
+    </button>
+
+</div>
+
+<script>
+    const photos = [
+        "images/Video CALL.png",
+        "images/dallas2.png",
+        "images/Video CALL.png",
+        "images/dallas2.png"
+    ];
+
+    let currentPhoto = 0;
+
+    function changePhoto(direction) {
+        currentPhoto = (currentPhoto + direction + photos.length) % photos.length;
+        document.getElementById("slideshow").src = photos[currentPhoto];
+    }
+</script>
+
+    
+ </div>
+ <div class="x2">
+    <h2>&nbsp;&nbsp;Clothing</h2>
+    <br>
+
+    
+<div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+
+ 
+    <img id="slideshow"
+         src="images/pink copy.png"
+         style="width: 300px; object-fit: contain;"> New shoes
+
+</div>
+ </div>
+ <div class="x3">
+    <h2>&nbsp;&nbsp;News</h2>
+    
+<div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+
+ 
+    <img id="slideshow"
+         src="images/Screen Shot 2024-02-19 at 7.39.48 PM copy.png"
+         style="width: 300px; object-fit: contain;"> Old news
+
+</div>
+ </div>
+ <div class="x4">
+    <h2>&nbsp;&nbsp;2025 MOVIE</h2>
+    
+<div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+
+    <div class="video-container">
+        <video autoplay muted loop playsinline>
+          <source src="Images/instagram.mov" type="video/mp4">
+        </video>
+       
+      </div>
+      
+</div>
+ </div>
+ 
+ <br>
+ <br>
 </body>
 </html>

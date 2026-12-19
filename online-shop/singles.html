@@ -102,14 +102,14 @@
 
 
         <FIGURE>
-            <IMG src="singles/mouse.jpeg"
+            <IMG src="singles/mouse.jpeg">
             <FIGCAPTION>Mouse No More<br>
                 <span style="color:#b50303">$19.99</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
             </FIGURE>
 
 
         <FIGURE>
-            <IMG src="singles/package.JPG"
+            <IMG src="singles/package.JPG">
             <FIGCAPTION>Wrapped Gift<br>
                 <span style="color:#b50303">$10</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
             </FIGURE>
@@ -117,62 +117,62 @@
 
 
                 <FIGURE>
-                    <IMG src="singles/1-14.jpg"
+                    <IMG src="singles/1-14.jpg">
                     <FIGCAPTION>RUGS.<br>
                         <span style="color:#b50303">$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                     </FIGURE>
                     <FIGURE>
-                        <IMG src="singles/sani.JPG"
+                        <IMG src="singles/sani.JPG">
                         <FIGCAPTION>Hand Sanitizer.<br>
                             <span style="color:#b50303">$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                     <FIGURE>
-                        <IMG src="singles/1-20.jpg"
+                        <IMG src="singles/1-20.jpg">
                         <FIGCAPTION>Space in office building 4sale - one room- 19th floor<br>
                             <span style="color:#b50303">$$</span>
                         </FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                         <FIGURE>
-                            <IMG src="singles/1-5.jpg"
+                            <IMG src="singles/1-5.jpg">
                             <FIGCAPTION>Power line installation to anywhere in TEXAS<br> <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                             </FIGURE>
                         <FIGURE>
-                            <IMG src="singles/napkins.JPG"
+                            <IMG src="singles/napkins.JPG">
                             <FIGCAPTION>napkins<br>
                                 <span style="color:#b50303">$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                             </FIGURE>
                         <FIGURE>
-                            <IMG src="singles/1-25.jpg"
+                            <IMG src="singles/1-25.jpg">
                             <FIGCAPTION>Billboard posting for one month in a high traffic area<br>
                                 <span style="color:#b50303">$$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                             </FIGURE>
                             <FIGURE>
-                                <IMG src="singles/light.JPG"
+                                <IMG src="singles/light.JPG">
                                 <FIGCAPTION>Table light<br>
                                     <span style="color:#b50303">$$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                 </FIGURE>
                                 <FIGURE>
-                                    <IMG src="singles/trap.JPG"
+                                    <IMG src="singles/trap.JPG">
                                     <FIGCAPTION>Bug Trap<br>
                                         <span style="color:#b50303">$$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                     </FIGURE>
                                     <FIGURE>
-                                        <IMG src="singles/globe.JPG"
+                                        <IMG src="singles/globe.JPG">
                                         <FIGCAPTION>Globe<br>
                                             <span style="color:#b50303">$100</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                         </FIGURE>
                                         <FIGURE>
-                                            <IMG src="singles/goal.JPG"
+                                            <IMG src="singles/goal.JPG">
                                             <FIGCAPTION>Small goal<br>
                                                 <span style="color:#b50303">$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                             </FIGURE>
                                             <FIGURE>
-                                                <IMG src="singles/keys.JPG"
+                                                <IMG src="singles/keys.JPG">
                                                 <FIGCAPTION>Keys<br>
                                                     <span style="color:#b50303">$$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                 </FIGURE>
                                                 <FIGURE>
-                                                    <IMG src="singles/light2.JPG"
+                                                    <IMG src="singles/light2.JPG">
                                                     <FIGCAPTION>Table Light<br>
                                                         <span style="color:#b50303">$$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                     </FIGURE>
@@ -182,6 +182,25 @@
                                             
       </main>
 </div>
-
+<script>
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest("figure button");
+        if (!btn) return;
+    
+        e.preventDefault();
+        e.stopPropagation();
+    
+        const fig = btn.closest("figure");
+        const img = fig.querySelector("img");
+        const cap = fig.querySelector("figcaption");
+    
+        const src = img ? img.getAttribute("src") : "";
+        const name = cap && cap.firstChild
+            ? cap.firstChild.textContent.trim()
+            : (img ? img.getAttribute("src").split("/").pop() : "");
+    
+        window.open("buy.html?img=" + encodeURIComponent(src) + "&item=" + encodeURIComponent(name), "_blank");
+    }, true);
+    </script>
 </body>
 </html>

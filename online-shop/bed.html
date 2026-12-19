@@ -101,24 +101,43 @@
     
 
                 <FIGURE>
-                    <IMG src="beds/1-4.jpg"
+                    <IMG src="beds/1-4.jpg">
                     <FIGCAPTION>USED MATTRESS - TWIN SIZED (15 years of good use) - comfortable with a slight sag<br>
                         <span style="color:#b50303">$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                     </FIGURE>
                     <FIGURE>
-                        <IMG src="beds/IMG_0571.JPG"
+                        <IMG src="beds/IMG_0571.JPG">
                         <FIGCAPTION>Hotel clear-out with over fifteen mattresses for use in Tampa<br>
                             <span style="color:#b50303">$</span>
                         </FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                         <FIGURE>
-                            <IMG src="beds/IMG_0580.JPG"
+                            <IMG src="beds/IMG_0580.JPG">
                             <FIGCAPTION>Night shift clear out Baltimore.<br> <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                             </FIGURE>
                             
                                             
       </main>
 </div>
-
+<script>
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest("figure button");
+        if (!btn) return;
+    
+        e.preventDefault();
+        e.stopPropagation();
+    
+        const fig = btn.closest("figure");
+        const img = fig.querySelector("img");
+        const cap = fig.querySelector("figcaption");
+    
+        const src = img ? img.getAttribute("src") : "";
+        const name = cap && cap.firstChild
+            ? cap.firstChild.textContent.trim()
+            : (img ? img.getAttribute("src").split("/").pop() : "");
+    
+        window.open("buy.html?img=" + encodeURIComponent(src) + "&item=" + encodeURIComponent(name), "_blank");
+    }, true);
+    </script>
 </body>
 </html>

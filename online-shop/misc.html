@@ -101,77 +101,77 @@
     
 
                 <FIGURE>
-                    <IMG src="misc/1-12.jpg"
+                    <IMG src="misc/1-12.jpg">
                     <FIGCAPTION>dried horse feed seeds 500g<br>
                         <span style="color:#b50303">$$</span></FIGCAPTION>                 <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                     </FIGURE>
                     <FIGURE>
-                        <IMG src="misc/cross.JPG"
+                        <IMG src="misc/cross.JPG">
                         <FIGCAPTION>Diamond bottle cross cap<br>
                             <span style="color:#b50303">$$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                     <FIGURE>
-                        <IMG src="misc/1-15.jpg"
+                        <IMG src="misc/1-15.jpg">
                         <FIGCAPTION> U.S. burial site insured for twenty years. All arrangements will be handled extraneously <br>
                             <span style="color:#b50303"> $$</span>
                         </FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                        
                             <FIGURE>
-                                <IMG src="misc/IMG_0765.JPG"
+                                <IMG src="misc/IMG_0765.JPG">
                                 <FIGCAPTION>Two FIVE leaf clovers<br>
                                     <span style="color:#b50303">$$</span></FIGCAPTION>  <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                 </FIGURE>
                                 
                                     <FIGURE>
-                                        <IMG src="misc/IMG_1325.JPG"
+                                        <IMG src="misc/IMG_1325.JPG">
                                         <FIGCAPTION>TVs, TVs, TVs, and more TVs<br>
                                             <span style="color:#b50303"> $$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                         </FIGURE>
                                         <FIGURE>
-                                            <IMG src="misc/IMG_2275.JPG"
+                                            <IMG src="misc/IMG_2275.JPG">
                                             <FIGCAPTION>Experiment Cryogenic Bird 
                                                 <br>
                                                 <span style="color:#b50303">$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                             </FIGURE>
                                             
                                                 <FIGURE>
-                                                    <IMG src="misc/IMG_7063.jpeg"
+                                                    <IMG src="misc/IMG_7063.jpeg">
                                                     <FIGCAPTION>Very nice gift - Christmas 2019 - <br>
                                                         <span style="color:#b50303">$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                     </FIGURE>
                                                     <FIGURE>
-                                                        <IMG src="misc/IMG_9659.JPG"
+                                                        <IMG src="misc/IMG_9659.JPG">
                                                         <FIGCAPTION>Stuffed bird <br>
                                                             <span style="color:#b50303">$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                         </FIGURE>
                                                         <FIGURE>
-                                                            <IMG src="misc/picture.JPG"
+                                                            <IMG src="misc/picture.JPG">
                                                             <FIGCAPTION>Big Framed Picture<br>
                                                                 <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                             </FIGURE>
                                                             
                                                             <FIGURE>
-                                                                <IMG src="misc/ant.JPG"
+                                                                <IMG src="misc/ant.JPG">
                                                                 <FIGCAPTION>Boxes with unknown contenets<br>
                                                                     <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                                 </FIGURE>
                                                              
                                                                     <FIGURE>
-                                                                        <IMG src="misc/IMG_0708.JPG"
+                                                                        <IMG src="misc/IMG_0708.JPG">
                                                                         <FIGCAPTION>4 - 4 Leaf Clovers plucked in 2022. Book pressed. Climate controlled. Found in the northeastern American region. Center<br> <span style="color:#b50303"> $ </span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                                         </FIGURE>
                                                                         <FIGURE>
-                                                                            <IMG src="misc/wasp.JPG"
+                                                                            <IMG src="misc/wasp.JPG">
                                                                             <FIGCAPTION>Two naturally dead wasps<br> <span style="color:#b50303">$ </span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                                             </FIGURE>
 
                                                                             <FIGURE>
-                                                                                <IMG src="misc/bug.JPG"
+                                                                                <IMG src="misc/bug.JPG">
                                                                                 <FIGCAPTION>Bug. Found in the northeastern American region. Center<br> <span style="color:#b50303"> $ </span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                                                 </FIGURE>
                                                                                 <FIGURE>
-                                                                                    <IMG src="misc/boxes.JPG"
+                                                                                    <IMG src="misc/boxes.JPG">
                                                                                     <FIGCAPTION> Boxes<br> <span style="color:#b50303"> $$ </span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                                                     </FIGURE>
                                                                                     
@@ -180,6 +180,25 @@
                                             
       </main>
 </div>
-
+<script>
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest("figure button");
+        if (!btn) return;
+    
+        e.preventDefault();
+        e.stopPropagation();
+    
+        const fig = btn.closest("figure");
+        const img = fig.querySelector("img");
+        const cap = fig.querySelector("figcaption");
+    
+        const src = img ? img.getAttribute("src") : "";
+        const name = cap && cap.firstChild
+            ? cap.firstChild.textContent.trim()
+            : (img ? img.getAttribute("src").split("/").pop() : "");
+    
+        window.open("buy.html?img=" + encodeURIComponent(src) + "&item=" + encodeURIComponent(name), "_blank");
+    }, true);
+    </script>
 </body>
 </html>

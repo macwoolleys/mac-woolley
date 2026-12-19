@@ -376,7 +376,7 @@ body {
   .button {
     font-size: 1em;
     padding: 10px;
-    color: #fff;
+    color: rgb(243, 229, 229);
     border: 2px solid #870000;
     border-radius: 20px/50px;
     text-decoration: none;

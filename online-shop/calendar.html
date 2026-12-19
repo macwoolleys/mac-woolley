@@ -1,0 +1,206 @@
+<!doctype html>
+<html> 
+<head>
+    <title>Online Shop</title>
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+
+
+
+
+<div class="fixed-header">
+    <div class="banner">
+        <img id="banner" src="Images/title.png" height="20px" </img>
+    </div>
+
+    <div class="fixed-header2">
+        <div class="banner2">
+            <img id="banner2" src="onlineshop2.png" height="100px" width="600px"></img>
+        </div>
+
+
+    <div id="links" class="container1">
+        <nav>
+            Calender<br>
+           <em> <a href="calendar.html">S</a> <a href="calendar.html">M</a> <a href="calendar.html">T</a> <a href="calendar.html">W</a> <a href="calendar.html">T</a> <a href="calendar.html">F</a> <a href="calendar.html">S</a> </em>
+        </nav>
+
+       
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<div class="menue">
+<p> <a class="toplink" href="index.html">Home </a> | <a class="toplink" href="mailto:macmwoolley@gmail.com">Message</a> | <a class="toplink" href="mailto:macmwoolley@gmail.com">Order</a></P> <hr class="solid" </hr>
+</div>
+
+<br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+
+<div class="wk-calendar">
+    <div class="wk-nav">
+        <button type="button" id="wk-prev">&#10094; Prev</button>
+        <span id="wk-title"></span>
+        <button type="button" id="wk-next">Next &#10095;</button>
+    </div>
+    <div id="wk-grid" class="wk-grid"></div>
+</div>
+
+<style>
+    .wk-calendar {
+        max-width: 900px;
+        margin: 40px auto;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    .wk-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+    }
+
+    .wk-nav button {
+        background: #fff;
+        border: 2px solid #870000;
+        color: #870000;
+        padding: 6px 14px;
+        cursor: pointer;
+        font: inherit;
+    }
+
+    .wk-nav button:hover {
+        background: #870000;
+        color: #fff;
+    }
+
+    #wk-title {
+        font-size: 1.2em;
+        font-weight: bold;
+        color: #870000;
+    }
+
+    .wk-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+    }
+
+    .wk-day {
+        background: rgb(244, 236, 236);
+        border: 1px solid #999;
+        min-height: 160px;
+        padding: 8px;
+    }
+
+    .wk-day.today {
+        border: 2px solid #b50303;
+        background: #fff4f4;
+    }
+
+    .wk-day h3 {
+        margin: 0 0 8px 0;
+        font-size: 0.9em;
+        text-transform: uppercase;
+    }
+
+    .wk-day h3 span {
+        display: block;
+        font-size: 1.6em;
+    }
+
+    .wk-event {
+        background: #870000;
+        color: #fff;
+        font-size: 0.8em;
+        padding: 3px 5px;
+        margin-bottom: 4px;
+    }
+
+    /* stack the days on phones */
+    @media screen and (max-width: 700px) {
+        .wk-grid { grid-template-columns: 1fr; }
+        .wk-day { min-height: 0; }
+    }
+</style>
+
+<script>
+
+    
+    // ADD YOUR EVENTS HERE: "YYYY-MM-DD": ["event one", "event two"]
+    const wkEvents = {
+        "2026-12-19": ["Nothing today"],
+        "2026": ["Nothing today"],
+
+    };
+
+
+
+    const wkDayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    let wkOffset = 0; // 0 = this week, 1 = next week, -1 = last week
+
+    function wkKey(d) {
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+    }
+
+    function wkRender() {
+        const today = new Date();
+        const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        start.setDate(start.getDate() - start.getDay() + wkOffset * 7); // back up to Sunday
+
+        const end = new Date(start);
+        end.setDate(end.getDate() + 6);
+
+        const opts = { month: "short", day: "numeric" };
+        document.getElementById("wk-title").textContent =
+            start.toLocaleDateString(undefined, opts) + " - " +
+            end.toLocaleDateString(undefined, opts) + ", " + end.getFullYear();
+
+        const grid = document.getElementById("wk-grid");
+        grid.innerHTML = "";
+
+        for (let i = 0; i < 7; i++) {
+            const d = new Date(start);
+            d.setDate(start.getDate() + i);
+
+            const box = document.createElement("div");
+            box.className = "wk-day" + (wkKey(d) === wkKey(today) ? " today" : "");
+
+            const h = document.createElement("h3");
+            h.innerHTML = wkDayNames[i] + "<span>" + d.getDate() + "</span>";
+            box.appendChild(h);
+
+            (wkEvents[wkKey(d)] || []).forEach(text => {
+                const ev = document.createElement("div");
+                ev.className = "wk-event";
+                ev.textContent = text;
+                box.appendChild(ev);
+            });
+
+            grid.appendChild(box);
+        }
+    }
+
+    document.getElementById("wk-prev").onclick = () => { wkOffset--; wkRender(); };
+    document.getElementById("wk-next").onclick = () => { wkOffset++; wkRender(); };
+    wkRender();
+</script>
+
+
+ 
+</html>

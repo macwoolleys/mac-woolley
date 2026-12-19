@@ -101,54 +101,54 @@
     
 
                 <FIGURE>
-                    <IMG src="tires/1-11.jpg"
+                    <IMG src="tires/1-11.jpg">
                     <FIGCAPTION>White used car with only 55000 miles and new tires<br>
                         <span style="color:#b50303">$$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                     </FIGURE>
                     <FIGURE>
-                        <IMG src="tires/hand.JPG"
+                        <IMG src="tires/hand.JPG">
                         <FIGCAPTION>Smushed coins <br>
                             <span style="color:#b50303">$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                     
                         
                         <FIGURE>
-                            <IMG src="tires/1-22.jpg"
+                            <IMG src="tires/1-22.jpg">
                             <FIGCAPTION>Truckload of tires (2)<br> <span style="color:#b50303">$$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                             </FIGURE>
                             
                                 <FIGURE>
-                                    <IMG src="tires/air.JPG"
+                                    <IMG src="tires/air.JPG">
                                     <FIGCAPTION>3 air Conditioners <br>
                                         <span style="color:#b50303">$$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                     </FIGURE>
                                     <FIGURE>
-                                        <IMG src="tires/book.JPG"
+                                        <IMG src="tires/book.JPG">
                                         <FIGCAPTION>Book <br>
                                             <span style="color:#b50303">$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                         </FIGURE>
                                         <FIGURE>
-                                            <IMG src="tires/1-24.jpg"
+                                            <IMG src="tires/1-24.jpg">
                                             <FIGCAPTION>Party balloons for car <br>
                                                 <span style="color:#b50303">$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                             </FIGURE>
                                         <FIGURE>
-                                            <IMG src="tires/air3.JPG"
+                                            <IMG src="tires/air3.JPG">
                                             <FIGCAPTION>Air Conditioner  <br>
                                                 <span style="color:#b50303">$$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                             </FIGURE>
                                             <FIGURE>
-                                                <IMG src="tires/1.jpg"
+                                                <IMG src="tires/1.jpg">
                                                 <FIGCAPTION>Red car with nice interior <br>
                                                     <span style="color:#b50303">$$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                 </FIGURE>
                                             <FIGURE>
-                                                <IMG src="tires/cup.JPG"
+                                                <IMG src="tires/cup.JPG">
                                                 <FIGCAPTION>Holy Cup <br>
                                                     <span style="color:#b50303">$$$$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                 </FIGURE>
                                                 <FIGURE>
-                                                    <IMG src="tires/1-21.jpg"
+                                                    <IMG src="tires/1-21.jpg">
                                                     <FIGCAPTION>Truckload of tires
                                                         <br>
                                                         <span style="color:#b50303">$$$</span>
@@ -160,6 +160,25 @@
                                             
       </main>
 </div>
-
+<script>
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest("figure button");
+        if (!btn) return;
+    
+        e.preventDefault();
+        e.stopPropagation();
+    
+        const fig = btn.closest("figure");
+        const img = fig.querySelector("img");
+        const cap = fig.querySelector("figcaption");
+    
+        const src = img ? img.getAttribute("src") : "";
+        const name = cap && cap.firstChild
+            ? cap.firstChild.textContent.trim()
+            : (img ? img.getAttribute("src").split("/").pop() : "");
+    
+        window.open("buy.html?img=" + encodeURIComponent(src) + "&item=" + encodeURIComponent(name), "_blank");
+    }, true);
+    </script>
 </body>
 </html>

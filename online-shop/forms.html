@@ -104,34 +104,34 @@
     
 
                 <FIGURE>
-                    <IMG src="forms/IMG_5496.jpeg"
+                    <IMG src="forms/IMG_5496.jpeg">
                     <FIGCAPTION>88g FLUFF 83%+ Very nice quality <br>
                         <span style="color:#b50303">$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                     </FIGURE>
                     <FIGURE>
-                        <IMG src="forms/IMG_6848.jpeg"
+                        <IMG src="forms/IMG_6848.jpeg">
                         <FIGCAPTION>5 medium snowballs from last winter (1oz each)<br>
                             <span style="color:#b50303">$</span>
                         </FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                         <FIGURE>
-                            <IMG src="forms/IMG_7605.jpeg"
+                            <IMG src="forms/IMG_7605.jpeg">
                             <FIGCAPTION>Futuristic Frozen Food  <br> <span style="color:#b50303"> $$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                             </FIGURE>
                             <FIGURE>
-                                <IMG src="forms/bubbles.JPG"
+                                <IMG src="forms/bubbles.JPG">
                                 <FIGCAPTION>bubbles <br> <span style="color:#b50303"> $</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                 </FIGURE>
                                 <FIGURE>
-                                    <IMG src="forms/gold.JPG"
+                                    <IMG src="forms/gold.JPG">
                                     <FIGCAPTION>Real gold <br> <span style="color:#b50303"> $$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                     </FIGURE>
                             <FIGURE>
-                                <IMG src="forms/roadtrip finals-35.jpeg"
+                                <IMG src="forms/roadtrip finals-35.jpeg">
                                 <FIGCAPTION>Very sharp and very pure glass<br> <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                 </FIGURE>
                                 <FIGURE>
-                                    <IMG src="forms/IMG_5258.JPG"
+                                    <IMG src="forms/IMG_5258.JPG">
                                     <FIGCAPTION>Green thing<br> <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                     </FIGURE>
                               
@@ -139,6 +139,25 @@
                                             
       </main>
 </div>
-
+<script>
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest("figure button");
+        if (!btn) return;
+    
+        e.preventDefault();
+        e.stopPropagation();
+    
+        const fig = btn.closest("figure");
+        const img = fig.querySelector("img");
+        const cap = fig.querySelector("figcaption");
+    
+        const src = img ? img.getAttribute("src") : "";
+        const name = cap && cap.firstChild
+            ? cap.firstChild.textContent.trim()
+            : (img ? img.getAttribute("src").split("/").pop() : "");
+    
+        window.open("buy.html?img=" + encodeURIComponent(src) + "&item=" + encodeURIComponent(name), "_blank");
+    }, true);
+    </script>
 </body>
 </html>

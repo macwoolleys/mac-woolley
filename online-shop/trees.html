@@ -101,12 +101,12 @@
     
 
                 <FIGURE>
-                    <IMG src="trees/1-23.jpg"
+                    <IMG src="trees/1-23.jpg">
                     <FIGCAPTION>Own the rights to this fresh red and green bush about 7years old<br>
                         <span style="color:#b50303">$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                     </FIGURE>
                     <FIGURE>
-                        <IMG src="trees/1-42.jpg"
+                        <IMG src="trees/1-42.jpg">
                         <FIGCAPTION>Single up-rootable tree<br>
                             <span style="color:#b50303">$</span>
                         </FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
@@ -115,28 +115,28 @@
                           
                             
                                     <FIGURE>
-                                        <IMG src="trees/IMG_2340.JPG"
+                                        <IMG src="trees/IMG_2340.JPG">
                                         <FIGCAPTION>Smokey medical tree in urban area<br>
                                             <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                         </FIGURE>
                                     <FIGURE>
-                                        <IMG src="trees/1-46.jpg"
+                                        <IMG src="trees/1-46.jpg">
                                         <FIGCAPTION>FAKE Christmastime tree with lights <br>
                                             <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                         </FIGURE>
                                         
                                             <FIGURE>
-                                                <IMG src="trees/IMG_1939.JPG"
+                                                <IMG src="trees/IMG_1939.JPG">
                                                 <FIGCAPTION>Dead tree bits<br>
                                                     <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                 </FIGURE>
                                                 <FIGURE>
-                                                    <IMG src="trees/1-45.jpg"
+                                                    <IMG src="trees/1-45.jpg">
                                                     <FIGCAPTION>Extra small Christmas tree for office<br>
                                                         <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                     </FIGURE>
                                                     <FIGURE>
-                                                        <IMG src="trees/1-43.jpg"
+                                                        <IMG src="trees/1-43.jpg">
                                                         <FIGCAPTION>Very old tree<br> <span style="color:#b50303">$$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                                         </FIGURE>
                                 
@@ -144,6 +144,25 @@
                                             
       </main>
 </div>
-
+<script>
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest("figure button");
+        if (!btn) return;
+    
+        e.preventDefault();
+        e.stopPropagation();
+    
+        const fig = btn.closest("figure");
+        const img = fig.querySelector("img");
+        const cap = fig.querySelector("figcaption");
+    
+        const src = img ? img.getAttribute("src") : "";
+        const name = cap && cap.firstChild
+            ? cap.firstChild.textContent.trim()
+            : (img ? img.getAttribute("src").split("/").pop() : "");
+    
+        window.open("buy.html?img=" + encodeURIComponent(src) + "&item=" + encodeURIComponent(name), "_blank");
+    }, true);
+    </script>
 </body>
 </html>

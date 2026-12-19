@@ -100,46 +100,65 @@
     
 
                 <FIGURE>
-                    <IMG src="liquids/IMG_0007.JPG"
+                    <IMG src="liquids/IMG_0007.JPG">
                     <FIGCAPTION>Clean fingerprint 4 sale (no tracebacks)<br>
                         <span style="color:#b50303">$$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                     </FIGURE>
                     <FIGURE>
-                        <IMG src="liquids/RenderedImage.jpg"
+                        <IMG src="liquids/RenderedImage.jpg">
                         <FIGCAPTION>Human<br> <span style="color:#b50303">$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                         
                                     
                     <FIGURE>
-                        <IMG src="liquids/IMG_0017.JPG"
+                        <IMG src="liquids/IMG_0017.JPG">
                         <FIGCAPTION>Type A+ 99% blood 12oz with test kit<br>
                             <span style="color:#b50303">$$$</span>
                         </FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                         <FIGURE>
-                            <IMG src="liquids/IMG_1672.jpeg"
+                            <IMG src="liquids/IMG_1672.jpeg">
                             <FIGCAPTION>Unidentified serum 34%+ BG 23%-YY<br> <span style="color:#b50303">$$$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                             </FIGURE>
                             <FIGURE>
-                                <IMG src="liquids/IMG_8164.JPG"
+                                <IMG src="liquids/IMG_8164.JPG">
                                 <FIGCAPTION>Ducuments<br> <span style="color:#b50303">$$$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                 </FIGURE>
                                 <FIGURE>
-                                    <IMG src="liquids/IMG_1734.JPG"
+                                    <IMG src="liquids/IMG_1734.JPG">
                                     <FIGCAPTION>Decoy<br> <span style="color:#b50303">$$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                     </FIGURE>
                                     <FIGURE>
-                                        <IMG src="liquids/IMG_2355.JPG"
+                                        <IMG src="liquids/IMG_2355.JPG">
                                         <FIGCAPTION>Heads<br> <span style="color:#b50303">$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                         </FIGURE>
                                         <FIGURE>
-                                            <IMG src="liquids/IMG_2480.JPG"
+                                            <IMG src="liquids/IMG_2480.JPG">
                                             <FIGCAPTION>Head<br> <span style="color:#b50303">$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                             </FIGURE>
               </main>
           </main>
       </main>
 </div>
-
+<script>
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest("figure button");
+        if (!btn) return;
+    
+        e.preventDefault();
+        e.stopPropagation();
+    
+        const fig = btn.closest("figure");
+        const img = fig.querySelector("img");
+        const cap = fig.querySelector("figcaption");
+    
+        const src = img ? img.getAttribute("src") : "";
+        const name = cap && cap.firstChild
+            ? cap.firstChild.textContent.trim()
+            : (img ? img.getAttribute("src").split("/").pop() : "");
+    
+        window.open("buy.html?img=" + encodeURIComponent(src) + "&item=" + encodeURIComponent(name), "_blank");
+    }, true);
+    </script>
 </body>
 </html>

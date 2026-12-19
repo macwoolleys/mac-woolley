@@ -102,54 +102,54 @@
     
 
                 <FIGURE>
-                    <IMG src="shirts/1-33.jpg"
+                    <IMG src="shirts/1-33.jpg">
                     <FIGCAPTION>Fancy shirt freshly sun dried <br>
                         <span style="color:#b50303">$$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                     </FIGURE>
                     <FIGURE>
-                        <IMG src="shirts/1-34.jpg"
+                        <IMG src="shirts/1-34.jpg">
                         <FIGCAPTION>Multiple dress shirts 
                             <br>
                             <span style="color:#b50303">$$$</span>
                         </FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                         <FIGURE>
-                            <IMG src="shirts/shoes.JPG"
+                            <IMG src="shirts/shoes.JPG">
                             <FIGCAPTION>used shoes<br>
                                 <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                             </FIGURE>
                         <FIGURE>
-                            <IMG src="shirts/1-35.jpg"
+                            <IMG src="shirts/1-35.jpg">
                             <FIGCAPTION>Multiple dress shirts (2)<br> <span style="color:#b50303">$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                             </FIGURE>
                            
                             <FIGURE>
-                                <IMG src="shirts/1-36.jpg"
+                                <IMG src="shirts/1-36.jpg">
                                 <FIGCAPTION>White T-shirt sun dried<br>
                                     <span style="color:#b50303">$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                 </FIGURE>
                                 <FIGURE>
-                                    <IMG src="shirts/baseball.JPG"
+                                    <IMG src="shirts/baseball.JPG">
                                     <FIGCAPTION>baseball gear<br>
                                         <span style="color:#b50303">$$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                     </FIGURE>
                                 <FIGURE>
-                                    <IMG src="shirts/1-37.jpg"
+                                    <IMG src="shirts/1-37.jpg">
                                     <FIGCAPTION>White T-shirt sun dried(2)<br>
                                         <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                     </FIGURE>
                                     <FIGURE>
-                                        <IMG src="shirts/shirt.JPG"
+                                        <IMG src="shirts/shirt.JPG">
                                         <FIGCAPTION>small shirt<br>
                                             <span style="color:#b50303">$</span></FIGCAPTION>    <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                         </FIGURE>
                                     <FIGURE>
-                                        <IMG src="shirts/IMG_0309.JPG"
+                                        <IMG src="shirts/IMG_0309.JPG">
                                         <FIGCAPTION>Pattern shirt .<br>
                                             <span style="color:#b50303">$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                         </FIGURE>
                                         <FIGURE>
-                                            <IMG src="shirts/IMG_8410.JPG"
+                                            <IMG src="shirts/IMG_8410.JPG">
                                             <FIGCAPTION>White Shirt .<br>
                                                 <span style="color:#b50303">$</span></FIGCAPTION>     <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                             </FIGURE>
@@ -157,6 +157,25 @@
                                             
       </main>
 </div>
-
+<script>
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest("figure button");
+        if (!btn) return;
+    
+        e.preventDefault();
+        e.stopPropagation();
+    
+        const fig = btn.closest("figure");
+        const img = fig.querySelector("img");
+        const cap = fig.querySelector("figcaption");
+    
+        const src = img ? img.getAttribute("src") : "";
+        const name = cap && cap.firstChild
+            ? cap.firstChild.textContent.trim()
+            : (img ? img.getAttribute("src").split("/").pop() : "");
+    
+        window.open("buy.html?img=" + encodeURIComponent(src) + "&item=" + encodeURIComponent(name), "_blank");
+    }, true);
+    </script>
 </body>
 </html>

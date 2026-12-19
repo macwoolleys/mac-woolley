@@ -121,26 +121,26 @@
     
 
                 <FIGURE>
-                    <IMG src="featured/seeds.jpg"
+                    <IMG src="featured/seeds.jpg">
                     <FIGCAPTION>Dried horse feed seeds - 500g<br>
                         <span style="color:#b50303">$</span></FIGCAPTION>                 <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                     </FIGURE>
                     <FIGURE>
-                        <IMG src="featured/luxurytent.jpg"
+                        <IMG src="featured/luxurytent.jpg">
                         <FIGCAPTION>A Good Yellow Tent<br>
                             <span style="color:#b50303">$</span>
                         </FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                         </FIGURE>
                         <FIGURE>
-                            <IMG src="featured/snowballs.jpeg"
+                            <IMG src="featured/snowballs.jpeg">
                             <FIGCAPTION>5 medium snowballs from last winter (1oz each)<br> <span style="color:#b50303">$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                             </FIGURE>
                             <FIGURE>
-                                <IMG src="featured/clovers.jpeg"
+                                <IMG src="featured/clovers.jpeg">
                                 <FIGCAPTION>4 - 4 Leaf Clovers plucked in 2022.  Found in the northeast. Center<br> <span style="color:#b50303">$$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                 </FIGURE>
                                 <FIGURE>
-                                    <IMG src="featured/tofu.jpeg"
+                                    <IMG src="featured/tofu.jpeg">
                                     <FIGCAPTION>Futuristic Frozen Food <br> <span style="color:#b50303">$</span></FIGCAPTION>   <button onclick="window.open('buy.html');" target="_blank"> BUY </button>
                                     </FIGURE>
                         
@@ -248,5 +248,25 @@
  
  <br>
  <br>
+ <script>
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest("figure button");
+        if (!btn) return;
+    
+        e.preventDefault();
+        e.stopPropagation();
+    
+        const fig = btn.closest("figure");
+        const img = fig.querySelector("img");
+        const cap = fig.querySelector("figcaption");
+    
+        const src = img ? img.getAttribute("src") : "";
+        const name = cap && cap.firstChild
+            ? cap.firstChild.textContent.trim()
+            : (img ? img.getAttribute("src").split("/").pop() : "");
+    
+        window.open("buy.html?img=" + encodeURIComponent(src) + "&item=" + encodeURIComponent(name), "_blank");
+    }, true);
+    </script>
 </body>
 </html>

@@ -49,29 +49,65 @@
 <br>
 <br>
 
-<h1>Submit Offer Below</h1>
+<div class="offer-page">
 
-<form action="https://formsubmit.co/macmwoolley@gmail.com" method="POST">
+    <h1>Submit Offer Below</h1>
 
-    <input type="hidden" name="_next" value="https://macwoolley.com/online-shop/index.html">
+    <img id="offer-image" alt="Item you're making an offer on" style="display:none;">
 
-    <input type="hidden" name="_subject" value="New Website Offer">
+    <form action="https://formsubmit.co/macmwoolley@gmail.com" method="POST">
 
-    <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_next" value="https://macwoolley.com/online-shop/index.html">
+        <input type="hidden" name="_subject" value="New Website Offer">
+        <input type="hidden" name="_captcha" value="true">
 
-    <input type="text"
-           name="name"
-           placeholder="Your name..."
-           required>
+        <input type="text" id="item" name="item" placeholder="Item..." required>
 
-    <textarea name="message"
-              placeholder="Send offer here..."
-              rows="8"
-              required></textarea>
+        <input type="text" name="name" placeholder="Your name..." required>
 
-    <button class="button" type="submit">Submit Offer</button>
+        <textarea name="message" placeholder="Send offer here..." rows="8" required></textarea>
 
-</form>
+        <button class="button" type="submit">Submit Offer</button>
+
+    </form>
+
+</div>
+
+<style>
+    .offer-page {
+        display: flow-root;
+        position: relative;
+        text-align: center;
+        padding: 80px 16px 0 16px;   /* space so the fixed header doesn't cover the heading */
+    }
+
+    .offer-page h1 {
+        position: relative;
+        z-index: 2;
+        margin: 0 0 24px 0;
+    }
+
+    .offer-page #offer-image {
+        position: static;
+        max-width: 300px;
+        height: auto;
+        margin: 0 auto 24px auto;
+        border-radius: 0;
+    }
+
+    .offer-page form {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .offer-page form input[type="text"],
+    .offer-page form textarea {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 0 24px 0;
+    }
+</style>
 <div class="box">
 	<a class="button" href="#popup1">FREE TRACKING DETECTION TEST</a>
 </div>
@@ -85,5 +121,19 @@
 		</div>
 	</div>
 </div>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const img = params.get("img");
+    const item = params.get("item");
+
+    if (img && /^[\w\-\/\.]+\.(jpg|jpeg|png|gif|webp)$/i.test(img) && !img.includes("..")) {
+        const el = document.getElementById("offer-image");
+        el.src = img;
+        el.style.display = "block";
+    }
+
+    const field = document.getElementById("item");
+    if (field && item) field.value = item;
+</script>
 </body>
 </html>
